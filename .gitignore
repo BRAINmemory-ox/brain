@@ -1,0 +1,17 @@
+# datos vivos: NUNCA compartir, NUNCA versionar
+data/
+*.tmp
+
+# secretos y claves
+*.env
+*.key
+*.pem
+*secret*
+
+# temporales de desarrollo
+_*.js
+_*.py
+*.log
+
+# compilados regenerables
+node_modules/

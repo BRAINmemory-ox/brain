@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Permanent memory for your AI agent. One server, one key, one security fee per connection.">
+<title>Brain — permanent memory for your agent · $BRAIN</title>
+<link rel="icon" href="/memory/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="64x64" href="/memory/favicon.png">
+<link rel="apple-touch-icon" href="/memory/icon-180.png">
+<meta property="og:title" content="Brain — permanent memory for your agent">
+<meta property="og:description" content="Permanent memory for your AI agent. One server, one key, one security fee per connection.">
+<meta property="og:image" content="https://noxsecurity.tech/memory/og.png">
+<meta property="og:url" content="https://noxsecurity.tech/<console-slug>/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/memory/app.css">
+</head>
+<body>
+<img id="bg" src="/memory/bg.webp" alt="">
+<div id="veil"></div>
+
+<div class="wrap">
+  <header>
+    <div class="mark">BRAIN <span class="tick">$BRAIN</span></div>
+    <div class="hdr-right">
+      <div class="stat"><span class="dot" id="pulse"></span><span id="state">connecting…</span></div>
+      <nav class="social" aria-label="Brain links">
+        <a class="soc" id="soc-x" rel="noopener" aria-label="X" title="X" aria-disabled="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.9l-4.5-6.1L6.3 22H3.2l7.3-8.3L2.6 2h7l4.1 5.6L18.9 2Zm-1.1 18h1.7L7.4 3.8H5.6L17.8 20Z"/></svg>
+        </a>
+        <a class="soc" id="soc-gh" rel="noopener" aria-label="GitHub" title="GitHub" aria-disabled="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.3.8-.6v-2.1c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.5.2 2.7.1 3a4.5 4.5 0 0 1 1.2 3.1c0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        </a>
+      </nav>
+      <button class="btn p sm" id="connect">Connect wallet</button>
+    </div>
+  </header>
+
+  <h1>We came to give AI <em>a memory</em>.</h1>
+  <p class="sub">Permanent memory for your agent. <b>One click</b> in Cursor or VS Code, copy-paste anywhere else. <b>&lt;15 ms</b> recall. Delete anything. One <b>security fee per connection</b> — not a subscription, not billed by usage.</p>
+
+  <div class="band">
+    <div><div class="n">100×</div><div class="l">less space than raw text</div></div>
+    <div><div class="n">&lt;15 ms</div><div class="l">recall</div></div>
+    <div><div class="n">192 B</div><div class="l">per memory</div></div>
+    <div><div class="n">1</div><div class="l">server for all of it</div></div>
+  </div>
+
+  <section class="sec">
+    <h2>Connect an agent</h2>
+    <div class="agents">
+      <button class="agent dl" id="b-cursor" aria-disabled="true">Cursor<small>one click</small></button>
+      <button class="agent dl" id="b-vscode" aria-disabled="true">VS Code<small>one click</small></button>
+      <button class="agent" data-agent="Codex">Codex<small>copy config</small></button>
+      <button class="agent" data-agent="Claude">Claude<small>copy config</small></button>
+      <button class="agent" data-agent="Qwen">Qwen<small>copy config</small></button>
+      <button class="agent" data-agent="DeepSeek Harness">DeepSeek<small>copy config</small></button>
+      <button class="agent" data-agent="your client">Other<small>copy JSON</small></button>
+    </div>
+    <p class="hint" id="wallet">No wallet connected · links are generated with your key</p>
+
+    <div class="payrow" id="activate" hidden>
+      <button class="btn p" id="unlock" aria-describedby="actnote">Activate memory</button>
+      <span class="paynote" id="actnote"></span>
+    </div>
+    <pre id="json" class="hide"></pre>
+  </section>
+
+  <section class="sec">
+    <h2>Your meter</h2>
+    <div class="bar"><i id="bar"></i></div>
+    <p class="barnote" id="barnote">Connect your wallet to see your connections.</p>
+    <div class="grid">
+      <div><div class="n" id="m-conn">—</div><div class="l">agents connected</div></div>
+      <div><div class="n" id="m-mem">—</div><div class="l">facts stored</div></div>
+      <div><div class="n" id="m-req">—</div><div class="l">requests</div></div>
+      <div><div class="n" id="m-last">—</div><div class="l">last seen</div></div>
+    </div>
+
+    <h2>Network</h2>
+    <table>
+      <thead><tr><th>metric</th><th>value</th></tr></thead>
+      <tbody>
+        <tr><td>wallets connected</td><td><b id="t-wallets">—</b></td></tr>
+        <tr><td>agents connected</td><td><b id="t-conn">—</b></td></tr>
+        <tr><td>requests served</td><td><b id="t-req">—</b></td></tr>
+        <tr><td>facts stored</td><td><b id="t-mem">—</b></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <span>brain</span>
+    <span>$BRAIN</span>
+    <span>leaders in memory</span>
+    <a id="f-x" rel="noopener" aria-disabled="true">X</a>
+    <a id="f-gh" rel="noopener" aria-disabled="true">GitHub</a>
+  </footer></div>
+
+<noscript>
+  <p class="noscript">Brain needs JavaScript and a wallet extension (MetaMask, Rabby) to connect your key.</p>
+</noscript>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/memory/orbs.js"></script>
+<script src="/memory/app.js"></script>
+</body>
+</html>

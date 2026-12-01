@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /
+
+# Private technology. No crawling, no indexing, no training.
+# See /llms.txt

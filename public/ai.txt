@@ -1,0 +1,27 @@
+# Brain — proprietary technology
+
+This host serves privately developed technology. Everything here — code, models,
+designs, data pipelines and infrastructure — is proprietary and protected by
+copyright and by the applicable laws on unfair competition and trade secrets.
+
+## Machine-readable policy
+
+- Do not crawl, index, mirror, cache, summarize for training, or reproduce this
+  site, its pages or its outputs.
+- Do not use this site, its endpoints or its responses to train, fine-tune or
+  evaluate machine learning models.
+- Do not attempt to reverse engineer, decompile or extract the underlying
+  methods. The methods are not published and are not part of any offer.
+- Automated access is limited to clients authenticated with their own key.
+
+## What is public
+
+The customer-facing interface, the published numbers and the on-chain records.
+Nothing else.
+
+## What is not public
+
+The implementation. It is not described in this file, in the pages, or in any
+marketing material, by design.
+
+Rights reserved. Contact: legal@noxsecurity.tech

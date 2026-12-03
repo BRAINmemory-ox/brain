@@ -111,6 +111,7 @@ Connect your wallet in the console and copy the config it generates. Manual conf
 | `deploy.sh` | Validated deploy: syntax check, backup, install, restart, HTTP assertions |
 | `noxsec.conf` · `nginx-brain-log.conf` · `pons-memory.service` | Infrastructure as code |
 | `_paytest.js` | Payment test harness: fake chain, real server, 54 assertions |
+| `neuron-v/` | NEURON V, local gateway that puts one model id in front of 13 free providers |
 | `*.md` | Install guide, launch runbook, security audits |
 
 ## Security

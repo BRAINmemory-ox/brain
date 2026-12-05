@@ -1,99 +1,112 @@
-# Brain
+# BRAIN
 
-**Permanent memory for AI agents.** A remote MCP server that gives any agent a memory that
-survives the session, the tab and the machine.
+**The AI house. NEURON, our model with persistent memory.**
 
-```
-agent ──remember──▶  "Prefers TypeScript over JavaScript"
-agent ──recall────▶  the three facts that matter, in <15 ms
-```
+BRAIN is an AI house with one model, one memory and an account you already own: your wallet.
 
-One server, four tools, one key. Cursor, VS Code, Codex, Claude, Qwen, DeepSeek Harness or any
-MCP client that speaks *streamable HTTP*.
+| | |
+|---|---|
+| Website | https://brain.archi |
+| Dashboard | https://brain.archi/dashboard |
+| Docs | https://brain.archi/docs |
+| X | https://x.com/Brainmemory_ai |
+| Chain | Robinhood Chain (4663) |
+
+---
+
+## The model
+
+Neuron is BRAIN's model. It is one model, not a catalogue: you open the dashboard, ask, and it
+answers in the language you write in. There is no key to paste, no extension to install and no
+plan to choose before you can say hello.
+
+It is built to hold a conversation, explain things, write, translate and help with code. When a
+question needs information from today, it looks it up and leaves the sources under the answer.
+
+What it is not: a marketplace of other people's models, and not a wrapper that asks you for
+credentials of any kind.
+
+## The memory
+
+A chat that forgets is a chat you repeat yourself to. Neuron keeps what matters from a
+conversation — your context, your preferences, the names and decisions that come up —
+**against your wallet**, not against your browser.
+
+- Sign in from another computer and it is already there.
+- It is used when it is relevant, not recited back at you.
+- You can empty it whenever you want, from the dashboard.
+
+The memory is the product. Everything else is a model answering.
+
+## Your account
+
+The wallet _is_ the account. There is no username, no password and no email to confirm.
+
+- You sign one message. It is not a transaction: it costs no gas and moves no funds.
+- That signature proves the wallet is yours, and gives you a session.
+- We never ask for a seed phrase. Nobody legitimate ever will.
+
+## Free for holders, fair use
+
+If the wallet holds $BRAIN, **the model costs you nothing**: protocol fees cover it.
+
+A daily cap per wallet keeps it sustainable. It is counted in requests, not tokens, it resets
+every day, and the dashboard always shows how much of it you have left.
+
+No subscription, no per-token billing, no card on file.
+
+## Coding with Neuron
+
+Chat is for thinking. For writing code in your own terminal, the dashboard gives you the
+configuration for **Claude Code**, **Codex**, **Cursor**, **Cline**, **Aider** and **Antigravity**,
+already pointed at Neuron.
+
+Those tools are not ours: you install them from their own source, and the dashboard only tells
+them where Neuron lives and which key to use. Nothing from BRAIN is downloaded.
+
+## How access works
+
+| Step | Cost |
+|---|---|
+| Sign in with a wallet (sign a message) | **free** — no transaction, nothing is sent on chain |
+| Connect an agent | **100 $BRAIN, once** |
+| Use it as a holder | **0** — protocol fees cover the model, under the daily fair-use cap |
+
+- The key **does not expire**. The server stores only its SHA-256, so it cannot be re-sent or
+  recovered.
+- One key = one agent connection. Two clients, two keys.
+- If a payment goes through but the key never arrives (tab closed, node hiccup, restart), the
+  client keeps the transaction and **claims it automatically** on the next visit. The server
+  rotates the key, so one payment always yields exactly one connection.
+
+## Status
+
+Pre-launch. The token is not deployed yet, so the free-for-holders tier is not active: the
+service reports `"token": null, "ready": false` and the dashboard shows that activation opens
+when $BRAIN is live. The moment a token is bound, no code changes.
+
+## The token
+
+$BRAIN is the token of the house. Contract, supply, distribution and pool are published **at
+launch**; nothing is on sale before that.
+
+Holding it is what makes Neuron free. It is not a share, it is not a promise of yield, and it
+does not give you a say in how the model is built.
+
+## What we never do
+
+- We do not ship installers, executables or browser extensions.
+- We do not ask for a seed phrase or a private key.
+- We do not resell your conversations.
+- We do not claim to have trained a frontier model, because we have not.
+
+## Service endpoints
 
 | | |
 |---|---|
 | MCP endpoint | `https://brain.archi/memory/mcp` |
 | Health | `https://brain.archi/memory/health` |
 | Protocol | MCP `2025-06-18` · JSON-RPC 2.0 over HTTP |
-| Server info | `brain 0.2.0` |
-
----
-
-## Tools
-
-| Tool | What it does |
-|---|---|
-| `remember` | Store one atomic fact. `text`, optional `tags`, `weight` (0.2–3), `raw_bytes` |
-| `recall` | Retrieve the most relevant facts for a query. `query`, `k` (1–20, default 8) |
-| `forget` | Delete a fact by `id` |
-| `memories_list` | List your facts, newest first. `limit` (default 50, max 200) |
-
-Facts are per wallet. Nobody else can read, write or search your memory, and the owner of every
-fact is taken from the authenticated key — never from the request body.
-
-## Quick start
-
-Connect your wallet in the console and copy the config it generates. Manual config:
-
-```json
-{
-  "mcpServers": {
-    "Brain": {
-      "url": "https://brain.archi/memory/mcp",
-      "headers": { "Authorization": "Bearer <YOUR_KEY>" }
-    }
-  }
-}
-```
-
-- **Cursor:** one click from the console, or paste the JSON in `~/.cursor/mcp.json`.
-- **VS Code:** one click from the console, or `.vscode/mcp.json` with `"type": "http"`.
-- **Claude Desktop:** needs a local bridge (`mcp-remote`) because it only speaks stdio.
-- **Codex, Qwen, DeepSeek Harness:** copy the JSON into their config; full examples in
-  [MCP-GUIDE.md](MCP-GUIDE.md).
-
-## How access works
-
-| Step | Cost |
-|---|---|
-| Connect a wallet (sign a message) | **free** — no transaction, nothing is sent on chain |
-| Connect an agent (pay the security fee) | **100 $BRAIN, once** |
-| Use the key forever | **0** — no subscription, no per-request billing, no per-hour billing |
-
-- The key **does not expire**. You pay again only if you lose it: the server stores just its
-  SHA-256, so it cannot be re-sent or recovered.
-- One key = one agent connection. Two clients, two keys.
-- If a payment goes through but the key never arrives (tab closed, node hiccup, restart), the
-  client keeps the transaction and **claims it automatically** on the next visit. The server
-  rotates the key — the old one is revoked — so one payment always yields exactly one connection.
-- No escrow, no deposit, no lock-up. The fee is the price.
-
-## Architecture
-
-```
-                       ┌──────────────────────────────────────┐
-  browser (dashboard) ─▶│ nginx  brain.archi                  │
-  MCP clients ────────▶│  /memory/*     → app  (API, assets)  │
-                       │  everything else → 410               │
-                       └───────────────┬──────────────────────┘
-                                       │
-                              ┌────────▼─────────┐
-                              │ node, zero deps  │
-                              │ JSON-RPC + store │
-                              └────────┬─────────┘
-                                       │
-                         data/ (0600)  │  RPC: Robinhood Chain
-                    memories, keys,    │  ERC-20 Transfer check
-                    payments, usage    │
-```
-
-- **Zero dependencies.** No framework, no ORM, no build step. Node 20 and the standard library.
-- Facts live in a JSONL file with an in-memory index; recall is lexical scoring (IDF + coverage +
-  manual weight), not embeddings.
-- Keys are stored as SHA-256 hashes; the plaintext exists only in your client config.
-- Sessions between wallet signature and payment are HMAC-signed tokens that expire in 30 minutes.
-- One transaction can only ever produce one active key (`data/paid.json`).
 
 ## Repository layout
 
@@ -105,11 +118,14 @@ Connect your wallet in the console and copy the config it generates. Manual conf
 | `discover.js` | Detects the token and chain metadata, caches, dedupes |
 | `usage.js` | Telemetry only (requests, seconds, last seen) |
 | `set-token.js` | Binds a deployed ERC-20 to the app without redeploying |
-| `page.html` · `app.js` · `app.css` · `orbs.js` | The single-page console and its energy effects |
+| `page.html` · `app.js` · `app.css` · `orbs.js` | The dashboard and its effects |
 | `deploy.sh` | Validated deploy: syntax check, backup, install, restart, HTTP assertions |
 | `noxsec.conf` · `nginx-brain-log.conf` · `pons-memory.service` | Infrastructure as code |
 | `_paytest.js` | Payment test harness: fake chain, real server, 54 assertions |
 | `*.md` | Install guide, launch runbook, security audits |
+
+Zero dependencies in runtime: Node and the standard library. Facts live in a JSONL file with an
+in-memory index; recall is lexical scoring (IDF + coverage + manual weight), not embeddings.
 
 ## Security
 
@@ -127,18 +143,6 @@ node _paytest.js        # 54 assertions: signatures, payments, replay, rotation,
 node test.js            # end-to-end against a running instance
 ```
 
-The payment harness spins up a fake JSON-RPC endpoint with crafted ERC-20 receipts **and the real
-server** in a temp directory, so the whole money path is exercised without a token or a network.
-
-To deploy, see [deploy.sh](deploy.sh) and [DEPLOYMENT-TODO.md](DEPLOYMENT-TODO.md).
-
-## Status
-
-The token is not deployed yet, so the paywall is closed by design: `GET /memory/config` reports
-`"token": null, "ready": false` and the console shows *"Activation opens when $BRAIN is live"*.
-The moment a token is bound, the console switches to "Connect an agent · 100 $BRAIN" with no code
-change.
-
 ## Docs
 
 [MCP-GUIDE.md](MCP-GUIDE.md) · [LAUNCH.md](LAUNCH.md) · [CONTRACT-CHECKLIST.md](CONTRACT-CHECKLIST.md) ·
@@ -148,8 +152,8 @@ change.
 
 ## Links
 
-- X: https://x.com/Brainmemory_ai
 - Website: https://brain.archi
+- X: https://x.com/Brainmemory_ai
 - GitHub: this repository
 
 ## License

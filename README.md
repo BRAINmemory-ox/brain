@@ -13,9 +13,8 @@ MCP client that speaks *streamable HTTP*.
 
 | | |
 |---|---|
-| MCP endpoint | `https://noxsecurity.tech/memory/mcp` |
-| Console (get your key) | `https://noxsecurity.tech/<console-slug>/` |
-| Health | `https://noxsecurity.tech/memory/health` |
+| MCP endpoint | `https://brain.archi/memory/mcp` |
+| Health | `https://brain.archi/memory/health` |
 | Protocol | MCP `2025-06-18` · JSON-RPC 2.0 over HTTP |
 | Server info | `brain 0.2.0` |
 
@@ -41,7 +40,7 @@ Connect your wallet in the console and copy the config it generates. Manual conf
 {
   "mcpServers": {
     "Brain": {
-      "url": "https://noxsecurity.tech/memory/mcp",
+      "url": "https://brain.archi/memory/mcp",
       "headers": { "Authorization": "Bearer <YOUR_KEY>" }
     }
   }
@@ -74,12 +73,11 @@ Connect your wallet in the console and copy the config it generates. Manual conf
 
 ```
                        ┌──────────────────────────────────────┐
-  browser (console) ──▶│ nginx  noxsecurity.tech              │
-                       │  /<slug>/      → app  (private page) │
+  browser (dashboard) ─▶│ nginx  brain.archi                  │
   MCP clients ────────▶│  /memory/*     → app  (API, assets)  │
                        │  everything else → 410               │
                        └───────────────┬──────────────────────┘
-                                       │ 127.0.0.1:8741
+                                       │
                               ┌────────▼─────────┐
                               │ node, zero deps  │
                               │ JSON-RPC + store │
@@ -111,14 +109,12 @@ Connect your wallet in the console and copy the config it generates. Manual conf
 | `deploy.sh` | Validated deploy: syntax check, backup, install, restart, HTTP assertions |
 | `noxsec.conf` · `nginx-brain-log.conf` · `pons-memory.service` | Infrastructure as code |
 | `_paytest.js` | Payment test harness: fake chain, real server, 54 assertions |
-| `neuron-v/` | NEURON V, local gateway that puts one model id in front of 13 free providers |
 | `*.md` | Install guide, launch runbook, security audits |
 
 ## Security
 
 - The server's own JavaScript is **not** web-reachable: a strict allow-list serves only the page
   assets, so `GET /memory/server.js` is a 404.
-- The console is served only through a secret slug that nginx marks with a private header.
 - The access log for the API is written without the query string, so a key pasted in a URL never
   lands on disk.
 - Every request is rate-limited per real client IP; bodies are capped at 512 KB.
@@ -152,7 +148,8 @@ change.
 
 ## Links
 
-- X: `<pending>`
+- X: https://x.com/Brainmemory_ai
+- Website: https://brain.archi
 - GitHub: this repository
 
 ## License

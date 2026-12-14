@@ -19,8 +19,9 @@ NEURON requests, so useful context is not trapped inside one ephemeral chat.
 
 **Repository scope:** this repository publishes selected technical components
 for public review: the wallet-partitioned fact store, lexical retrieval
-engine, dependency-free Keccak-256 implementation, interface rendering,
-official assets, and local tests. It is not the complete hosted production
+engine, dependency-free Keccak-256 implementation, the served landing and
+documentation frontend, interface rendering, official assets, and local
+tests. It is not the complete hosted production
 service. The dashboard, wallet sessions, inference endpoint, and model
 integration are not published here.
 
@@ -151,16 +152,47 @@ channels.
 
 ## 04. Repository Architecture
 
-Selected technical components, visual assets, and local tests. Not the
-complete hosted production service.
+Selected technical components, the served landing and documentation
+frontend, visual assets, and local tests. Asset paths in the frontend files
+resolve on brain.archi. Not the complete hosted production service.
 
 | Path | Description |
 |---|---|
 | `src/store.js` | Wallet-partitioned fact store with explicit writes, deterministic record identifiers, partition-local lexical ranking, and owner-checked deletion. |
 | `src/keccak.js` | Dependency-free Keccak-256 implementation for Ethereum function selectors and event topics. |
+| `web/page.html` | Served BRAIN landing page: product hierarchy, NEURON, persistent memory, computational economics, and official links. |
+| `web/docs.html` | Served technical documentation: access model, agent integration, memory architecture, and security boundaries. |
+| `web/app.css` | Landing design system: layout, typography, orbital navigation, panels, and responsive behavior. |
+| `web/docs.css` | Documentation design system: article typography, navigation, tables, and responsive behavior. |
 | `web/orbs.js` | Canvas rendering for the BRAIN interface, with reduced-motion support. |
 | `assets/` | Official BRAIN logo and interface assets. |
+| `installers/neuron.sh` | Served Bash launcher: configures a compatible development client for the current shell and starts it against NEURON, leaving existing client configuration unchanged. |
 | `test/run.js` | Local test suite for the published components. |
+
+### Production stack
+
+The hosted service is not a single-language system, and it is not Java:
+
+- **Node.js and JavaScript** — the application server and product logic, built
+  on Node's standard library (`http`, `crypto`, `fs`, `path`), plus the
+  browser-side interface code.
+- **HTML and CSS** — the landing page, technical documentation, and
+  dashboard surfaces.
+- **Bash** — the served NEURON client launcher published above.
+- **PowerShell** — a served Windows launcher for compatible clients. It is
+  not published here: its current paths have not been protocol-verified to
+  the same standard as the Bash launcher.
+- **JSON** — API request and response bodies, MCP messages, and client
+  settings merged by the launcher. There is no package manifest to publish;
+  the server has no third-party Node dependencies.
+- **WebGL and glTF (GLB)** — the real-time 3D NEURON model in the interface,
+  rendered with Three.js, alongside Canvas rendering.
+- **nginx** — TLS termination and reverse proxy in front of the Node.js
+  service. Server configuration is not published.
+
+Fonts are served as WOFF2; interface media as MP4, WebP, PNG, and JPEG. The
+private backend, wallet sessions, stored data, credentials, and server
+configuration stay out of this repository.
 
 ### Local validation
 

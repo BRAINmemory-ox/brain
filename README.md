@@ -37,6 +37,38 @@ The architecture provides three core capabilities:
 The principle is computational continuity: intelligence informed by persistent
 knowledge, not isolated interactions.
 
+### Core Model
+
+- A fact is a short, self-contained record owned by exactly one wallet.
+- Storage is partitioned by wallet. A query for wallet A never searches facts
+  belonging to wallet B.
+- The write path is explicit. BRAIN does not silently extract facts from chat
+  history; users create and delete records through the dashboard.
+
+### Query-Time Flow
+
+1. A user submits a message in a session tied to a wallet.
+2. BRAIN retrieves records from that wallet's fact set only.
+3. The selected facts are added to the model context as retrieval-augmented
+   prompt context.
+4. The model responds using the current message, conversation context, and
+   retrieved facts.
+5. Chat output is not written back into the fact store automatically.
+
+The published store uses lexical retrieval: normalized tokens, inverse
+document frequency, query coverage, and record weight. It does not claim
+embedding-based semantic search.
+
+### Lifecycle
+
+Facts persist across sessions when the same wallet is used. Users can inspect
+and delete their records. There is no automatic expiration or conflict
+resolution in the published store, so keeping facts current remains under user
+control.
+
+In engineering terms, BRAIN is a wallet-partitioned memory store with an
+explicit write path and an automatic retrieval path.
+
 ## 02. NEURON — The Inference Layer
 
 NEURON is the conversational AI service inside BRAIN.

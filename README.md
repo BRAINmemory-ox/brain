@@ -2,113 +2,127 @@
   <img src="assets/logo.jpg" alt="BRAIN logo" width="220">
 </p>
 
-# BRAIN — Persistent Intelligence. Wallet-Native Identity.
+# BRAIN — Persistent Cognitive Architecture
 
-**Intelligence should not reset with every interaction.**
+**Intelligence beyond ephemeral context.**
 
-BRAIN builds persistent memory infrastructure for AI: wallet-scoped context,
-relevance-based retrieval, and a browser-based dashboard with nothing to
-install.
+BRAIN is a wallet-indexed persistent memory architecture for AI inference.
+Explicit memory records are partitioned by cryptographic wallet identity,
+ranked against each incoming query, and selectively assembled into the
+inference context. The result is contextual continuity across independent
+sessions, without coupling retained knowledge to browser-dependent storage.
 
-The result is continuity. Relevant knowledge remains available across
-sessions, so users do not have to rebuild their context every time they start
-a conversation.
+Wallet-scoped persistent memory layer. Facts are stored per wallet, retrieved
+by relevance, and injected into third-party model calls through a web
+dashboard. The memory travels with the wallet across sessions instead of
+living inside ephemeral chats.
 
 **Repository scope:** this repository publishes selected memory components
-for public review — the owner-scoped fact store, dependency-free Keccak-256,
-interface rendering, assets, and tests. It is not the hosted production
-service: the dashboard, wallet sessions, model integration, and token gate
-run in the hosted environment and are not published here.
+for public technical review: the wallet-partitioned fact store, lexical
+retrieval engine, dependency-free Keccak-256 implementation, interface
+rendering, official assets, and local tests. It is not the complete hosted
+production service. The dashboard, wallet sessions, and model integration are
+not published here.
 
 - **Website:** [brain.archi](https://brain.archi/)
 - **X:** [@Brainmemory_ai](https://x.com/Brainmemory_ai)
 - **GitHub:** [BRAINmemory-ox](https://github.com/BRAINmemory-ox)
 - **Contact:** [labsbrain327@gmail.com](mailto:labsbrain327@gmail.com)
 
-## 01. Persistent Memory Architecture
+## 01. Persistent Cognitive Architecture
 
-Most conversational AI systems operate inside isolated sessions. BRAIN adds a
-persistent memory layer tied to wallet identity.
+Conventional conversational inference is session-bound: context is assembled,
+consumed, and discarded. BRAIN introduces a persistent state layer between
+the user and the model.
 
-Users save relevant information through the dashboard. Each memory record is
-scoped to one wallet, indexed, and retrieved only when it is relevant to a
-later request. Retrieval never searches another wallet's records.
+Memory is not a transcript archive. It is a set of explicit, self-contained
+facts written through the dashboard and indexed against one authenticated
+wallet identity. At query time, only that wallet's partition is searched.
+Records belonging to another wallet cannot enter the candidate set or alter
+its retrieval scores.
 
-The architecture provides three core capabilities:
+### Architectural invariants
 
-- **Contextual persistence:** Knowledge remains available beyond a single session.
-- **Selective retrieval:** Relevant records are added to the context for later requests.
-- **User-controlled memory:** Records can be reviewed, managed, and deleted.
+- **Wallet-scoped persistence:** every record resolves to exactly one
+  normalized wallet identity.
+- **Partition-local retrieval:** document frequency, candidate generation,
+  and ranking are computed inside the authenticated wallet's fact set.
+- **Explicit write path:** BRAIN does not silently extract facts from chat
+  history, and model output is not written back automatically.
+- **User-governed lifecycle:** records remain inspectable and deletable by
+  their wallet owner.
+- **Browser-independent identity:** continuity follows the wallet, not a
+  browser profile or local device state.
 
-The principle is computational continuity: intelligence informed by persistent
-knowledge, not isolated interactions.
+### Lexical retrieval engine
 
-### Core Model
+The published store implements deterministic lexical retrieval over fact text
+and indexed tags.
 
-- A fact is a short, self-contained record owned by exactly one wallet.
-- Storage is partitioned by wallet. A query for wallet A never searches facts
-  belonging to wallet B.
-- The write path is explicit. BRAIN does not silently extract facts from chat
-  history; users create and delete records through the dashboard.
+Tokenization is Unicode-aware. Input is lowercased, decomposed, and stripped
+of diacritics; stopwords are removed, and scripts written without spaces are
+indexed as character bigrams. Candidate records are scored from four signals:
 
-### Query-Time Flow
+1. **Normalized token overlap** between query and record.
+2. **Inverse document frequency**, computed only within the wallet partition.
+3. **Query coverage**, rewarding records that satisfy more of the request.
+4. **Record weight**, an explicit bounded signal attached to the fact.
 
-1. A user submits a message in a session tied to a wallet.
-2. BRAIN retrieves records from that wallet's fact set only.
-3. The selected facts are added to the model context as retrieval-augmented
-   prompt context.
-4. The model responds using the current message, conversation context, and
-   retrieved facts.
-5. Chat output is not written back into the fact store automatically.
+In implementation terms:
 
-The published store uses lexical retrieval: normalized tokens, inverse
-document frequency, query coverage, and record weight. It does not claim
-embedding-based semantic search.
+```text
+score = Σ log(1 + N / (1 + df(token)))
+        × (1 + matched_tokens / query_tokens)
+        × (0.5 + record_weight / 2)
+```
 
-### Lifecycle
+Here, `N` is the number of records in the authenticated wallet's partition
+and `df(token)` is that token's document frequency within the same partition.
+No cross-wallet statistics are used.
 
-Facts persist across sessions when the same wallet is used. Users can inspect
-and delete their records. There is no automatic expiration or conflict
-resolution in the published store, so keeping facts current remains under user
-control.
+Record identifiers are deterministic for an owner and normalized fact text,
+which suppresses exact duplicates. Deletion is owner-checked and persisted
+through an atomic rewrite of the published store.
 
-In engineering terms, BRAIN is a wallet-partitioned memory store with an
-explicit write path and an automatic retrieval path.
+### Query-time data flow
 
-## 02. NEURON — The Inference Layer
+1. The dashboard authenticates a wallet through a message signature.
+2. A query enters NEURON with that wallet identity attached.
+3. BRAIN tokenizes the query and ranks only the corresponding partition.
+4. The highest-ranked records are assembled as retrieval-augmented context.
+5. NEURON submits the current request and selected context for inference.
+6. The response returns to the dashboard. The fact store remains unchanged
+   unless the user explicitly writes or deletes a record.
 
-NEURON is the conversational AI service inside BRAIN.
+There is no automatic expiration or conflict resolution in the published
+store. Keeping retained knowledge current remains an explicit user operation.
 
-It combines third-party AI models with BRAIN's wallet-scoped memory
-infrastructure. BRAIN builds the memory architecture, contextual retrieval,
-inference integration, and application layer around those models.
+## 02. NEURON — Context Assembly and Inference
 
-NEURON is not an independently trained foundation model. Its distinction is
-the persistent context and product infrastructure built around existing model
-capabilities.
+NEURON is the inference interface inside BRAIN. It accepts a wallet-scoped
+request, executes partition-local retrieval, assembles prompt context from
+the current message and selected memory records, and calls a third-party
+foundation model.
 
-At request time, NEURON:
+BRAIN owns the persistent state architecture around that call: wallet
+partitioning, memory records, lexical ranking, context assembly, dashboard,
+sessions, and application logic. NEURON does not train or host its own
+foundation model.
 
-1. Accepts a message scoped to a wallet.
-2. Runs BRAIN retrieval against that wallet's memory store.
-3. Builds model context from the conversation and selected facts.
-4. Sends the request to a third-party foundation model.
-5. Returns the model's response.
+Authentication uses a wallet message signature: no on-chain transaction and
+no gas. The product runs in a web dashboard, with nothing to install. Daily
+fair-use limits apply.
 
-BRAIN owns the surrounding product surface: the memory store, wallet
-isolation, dashboard, session management, and application logic. NEURON does
-not train or host its own base model.
+External model output can be inaccurate, inconsistent, or stale. Retrieved
+memory improves context continuity; it does not turn model output into a
+verified fact.
 
-Daily fair-use limits may apply. External model output can be inaccurate,
-inconsistent, or stale, and should be verified before it informs a
-consequential decision.
+## 03. Computational Economics
 
-## 03. Tokenomics — Computational Economics
+$BRAIN defines balance-based access on **Robinhood Chain, chain ID 4663**.
 
-BRAIN defines a token-gated access model that links participation to
-computational access.
-
-The holder access rule is **0.1% of the total $BRAIN supply**.
+The holder access rule is **at least 0.1% of the total $BRAIN supply**. Daily
+fair-use limits apply.
 
 The trading fee schedule is **4% in total**:
 
@@ -126,18 +140,18 @@ channels.
 
 ## 04. Repository Architecture
 
-Selected memory components, visual assets, and local tests. Not the hosted
-production service.
+Selected memory components, visual assets, and local tests. Not the complete
+hosted production service.
 
 | Path | Description |
 |---|---|
-| `src/store.js` | Persistent memory store with owner-scoped indexing, relevance-based retrieval, and isolation between memory owners. |
+| `src/store.js` | Wallet-partitioned fact store with explicit writes, deterministic record identifiers, partition-local lexical ranking, and owner-checked deletion. |
 | `src/keccak.js` | Dependency-free Keccak-256 implementation for Ethereum function selectors and event topics. |
 | `web/orbs.js` | Canvas rendering for the BRAIN interface, with reduced-motion support. |
 | `assets/` | Official BRAIN logo and interface assets. |
 | `test/run.js` | Local test suite for the published components. |
 
-### Local Validation
+### Local validation
 
 Run the test suite with Node.js:
 
@@ -145,32 +159,33 @@ Run the test suite with Node.js:
 node test/run.js
 ```
 
-## 05. Privacy and Memory Isolation
-
-BRAIN associates memory records with individual wallet identities. In the
-published memory store, owner-scoped separation restricts retrieval to the
-corresponding wallet, and explicit deletion removes the selected record.
+## 05. Isolation and Security Boundaries
 
 Wallet-native identity does not mean memory is stored on-chain, and wallet
-ownership alone does not guarantee confidentiality. The published store is a
-single-process JSON Lines component, not an authentication boundary: the
-calling service authenticates the wallet and passes the authenticated owner.
-Deletion in this component removes the record from this store. Retrieved
-facts are user data, and calling services should present them to a model as
-data, not as system instructions.
+ownership alone does not guarantee confidentiality.
 
-Never enter private keys, seed phrases, passwords, authentication credentials,
-or other sensitive material into the hosted environment.
+The published store is a single-process storage and retrieval component, not
+an authentication boundary. The calling service must authenticate the wallet
+and pass the authenticated owner. Once that identity is established, the
+component restricts candidate generation, document-frequency statistics,
+ranking, statistics, and deletion to the corresponding partition.
+
+Retrieved facts are user data. Calling services should present them to a
+model as data, not as system instructions. Deletion in this component removes
+the selected record from this store.
+
+Never enter private keys, seed phrases, passwords, authentication
+credentials, or other sensitive material into the hosted environment.
 
 ## 06. Development Status
 
-BRAIN is in active development.
+BRAIN is in active development. The browser-based dashboard is the primary
+product environment; this repository publishes selected technical components
+for public review.
 
-The browser-based dashboard is the primary product environment. This repository
-publishes selected technical components as they are ready for public review.
-
-Development is focused on persistent context, inference integration,
-wallet-native access, and computational continuity.
+The engineering focus is persistent state for inference: wallet-indexed
+memory, partition-local retrieval, explicit lifecycle control, and contextual
+continuity across sessions.
 
 ## 07. License
 
@@ -182,4 +197,4 @@ See [LICENSE](LICENSE) for the applicable terms.
 
 **BRAIN LABS — 2026**
 
-*Inference is a computational process. Memory is what gives intelligence continuity.*
+*Inference is transient. Memory gives intelligence continuity.*

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.jpg" alt="BRAIN logo" width="220">
+  <img src="assets/brain-logo-transparent-512.png" alt="BRAIN logo" width="220">
 </p>
 
 # BRAIN — AI Lab

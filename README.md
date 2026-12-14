@@ -4,7 +4,7 @@
 
 # BRAIN — AI Lab
 
-**Zero-Cost AI Inference & Persistent Memory.**
+**Zero-Cost Inference & Persistent Memory.**
 
 BRAIN is an AI lab building wallet-native intelligence. Its first product is
 NEURON, BRAIN's inference system. BRAIN sponsors the AI tokens: qualifying

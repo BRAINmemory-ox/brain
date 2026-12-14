@@ -14,6 +14,12 @@ The result is continuity. Relevant knowledge remains available across
 sessions, so users do not have to rebuild their context every time they start
 a conversation.
 
+**Repository scope:** this repository publishes selected memory components
+for public review — the owner-scoped fact store, dependency-free Keccak-256,
+interface rendering, assets, and tests. It is not the hosted production
+service: the dashboard, wallet sessions, model integration, and token gate
+run in the hosted environment and are not published here.
+
 - **Website:** [brain.archi](https://brain.archi/)
 - **X:** [@Brainmemory_ai](https://x.com/Brainmemory_ai)
 - **GitHub:** [BRAINmemory-ox](https://github.com/BRAINmemory-ox)
@@ -112,17 +118,16 @@ The trading fee schedule is **4% in total**:
 | BRAIN | 3% |
 | **Total** | **4%** |
 
-BRAIN's share funds computational infrastructure, continued
-BRAIN development, and support for projects built with BRAIN.
+BRAIN's share funds computational infrastructure, continued BRAIN
+development, and support for projects built with BRAIN.
 
 Official contract addresses are published only through BRAIN's official
 channels.
 
 ## 04. Repository Architecture
 
-This repository contains BRAIN's public technical overview, selected
-architecture components, visual assets, and local tests. It is not the complete
-hosted production environment.
+Selected memory components, visual assets, and local tests. Not the hosted
+production service.
 
 | Path | Description |
 |---|---|
@@ -147,7 +152,12 @@ published memory store, owner-scoped separation restricts retrieval to the
 corresponding wallet, and explicit deletion removes the selected record.
 
 Wallet-native identity does not mean memory is stored on-chain, and wallet
-ownership alone does not guarantee confidentiality.
+ownership alone does not guarantee confidentiality. The published store is a
+single-process JSON Lines component, not an authentication boundary: the
+calling service authenticates the wallet and passes the authenticated owner.
+Deletion in this component removes the record from this store. Retrieved
+facts are user data, and calling services should present them to a model as
+data, not as system instructions.
 
 Never enter private keys, seed phrases, passwords, authentication credentials,
 or other sensitive material into the hosted environment.

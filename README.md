@@ -4,7 +4,7 @@
 
 # BRAIN — AI Lab
 
-**Free AI tokens through NEURON. Not free-tier leftovers. BRAIN pays for real inference.**
+**Zero-Cost AI Inference & Persistent Memory.**
 
 BRAIN is an AI lab building wallet-native intelligence. Its first product is
 NEURON, BRAIN's inference system. BRAIN sponsors the AI tokens: qualifying
@@ -203,4 +203,4 @@ See [LICENSE](LICENSE) for the applicable terms.
 
 **BRAIN LABS — 2026**
 
-*Free AI tokens through NEURON. Not free-tier leftovers. BRAIN pays for real inference. Memory that survives the chat.*
+*Free AI tokens through NEURON.  BRAIN pays for real inference. Memory that survives the chat.*

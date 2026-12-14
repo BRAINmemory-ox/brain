@@ -7,9 +7,11 @@
 **Free AI tokens through NEURON.**
 
 BRAIN is an AI lab building wallet-native intelligence. Its first product is
-NEURON. The access model is free AI inference tokens for qualifying $BRAIN
-holders, in chat and for compatible development agents through a
-programmatic endpoint. Daily fair-use limits apply; access is not unlimited.
+NEURON, BRAIN's inference system. BRAIN sponsors the AI tokens: qualifying
+$BRAIN holders receive free inference in chat, and developers can build with
+compatible development agents through a programmatic endpoint and persistent
+memory. The strongest projects built with BRAIN are rewarded from BRAIN's
+share of trading fees. Daily fair-use limits apply; access is not unlimited.
 
 The second system is persistent memory across chats and sessions. Explicit,
 wallet-scoped records can be retrieved by relevance and assembled into later
@@ -138,7 +140,11 @@ The trading fee schedule is **4% in total**:
 | **Total** | **4%** |
 
 BRAIN's share funds computational infrastructure, continued BRAIN
-development, and support for projects built with BRAIN.
+development, and support for projects built with BRAIN. It also sponsors
+NEURON inference for qualifying holders and rewards the strongest projects
+developers build with that inference and persistent memory. No internal
+allocation, reward amount, selection schedule, or guaranteed payout is
+published here.
 
 Official contract addresses are published only through BRAIN's official
 channels.

@@ -99,12 +99,12 @@ consequential decision.
 
 ## 03. Tokenomics — Computational Economics
 
-BRAIN uses a token-gated access model that links participation to
+BRAIN defines a token-gated access model that links participation to
 computational access.
 
-Planned access requires **0.1% of the total $BRAIN supply**.
+The holder access rule is **0.1% of the total $BRAIN supply**.
 
-The planned trading fee is **4% in total**:
+The trading fee schedule is **4% in total**:
 
 | Allocation | Percentage |
 |---|---:|
@@ -112,12 +112,11 @@ The planned trading fee is **4% in total**:
 | BRAIN | 3% |
 | **Total** | **4%** |
 
-Fees are intended to support computational infrastructure and continued BRAIN
-development.
+BRAIN's share is allocated to computational infrastructure and continued
+BRAIN development.
 
-No official token contract address has been published in this repository yet.
-Treat any address that does not come from BRAIN's official channels as
-unverified.
+Official contract addresses are published only through BRAIN's official
+channels.
 
 ## 04. Repository Architecture
 

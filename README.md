@@ -4,14 +4,14 @@
 
 # BRAIN — AI Lab
 
-**Free AI tokens through NEURON.**
+**Free AI tokens through NEURON. Not free-tier leftovers. BRAIN pays for real inference.**
 
 BRAIN is an AI lab building wallet-native intelligence. Its first product is
 NEURON, BRAIN's inference system. BRAIN sponsors the AI tokens: qualifying
 $BRAIN holders receive free inference in chat, and developers can build with
 compatible development agents through a programmatic endpoint and persistent
 memory. The strongest projects built with BRAIN are rewarded from BRAIN's
-share of trading fees. Daily fair-use limits apply; access is not unlimited.
+share of trading fees. The polished interface supports code-scoped web search: time-sensitive prompts can request it, with citations when the service returns them. Compatible agents can be configured to work with NEURON via /v1/MCP; not every agent has been tested. BRAIN pays for qualifying development and rewards the strongest work. Daily fair-use limits apply; access is not unlimited.
 
 The second system is persistent memory across chats and sessions. Explicit,
 wallet-scoped records can be retrieved by relevance and assembled into later
@@ -139,10 +139,10 @@ The trading fee schedule is **4% in total**:
 | BRAIN | 3% |
 | **Total** | **4%** |
 
-BRAIN's share funds computational infrastructure, continued BRAIN
-development, and support for projects built with BRAIN. It also sponsors
-NEURON inference for qualifying holders and rewards the strongest projects
-developers build with that inference and persistent memory. No internal
+The fees are to support developers. BRAIN pays the inference bill with its share of the fees for qualifying use, subject to daily fair-use limits. BRAIN's share sponsors free AI tokens for developers to build with NEURON and persistent wallet memory, rewards the strongest projects built with BRAIN, and then funds computational infrastructure and continued BRAIN
+development.
+ 
+No internal
 allocation, reward amount, selection schedule, or guaranteed payout is
 published here.
 
@@ -190,7 +190,7 @@ credentials, or other sensitive material into the hosted environment.
 
 BRAIN is in active development. NEURON chat and agent inference are the
 primary product; persistent wallet-scoped memory is the supporting context
-system. This repository publishes selected technical components for public
+system. Next: a 100% in-house BRAIN model, funded by BRAIN and its fees as a future goal. NEURON today uses third-party models; this is not NEURON's current model. This repository publishes selected technical components for public
 review.
 
 ## 07. License
@@ -203,4 +203,4 @@ See [LICENSE](LICENSE) for the applicable terms.
 
 **BRAIN LABS — 2026**
 
-*Free AI tokens through NEURON. Memory that survives the chat.*
+*Free AI tokens through NEURON. Not free-tier leftovers. BRAIN pays for real inference. Memory that survives the chat.*

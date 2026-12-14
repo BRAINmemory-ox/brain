@@ -171,7 +171,7 @@ resolve on brain.archi. Not the complete hosted production service.
 
 ### Production stack
 
-The hosted service is not a single-language system, and it is not Java:
+ 
 
 - **Node.js and JavaScript** — the application server and product logic, built
   on Node's standard library (`http`, `crypto`, `fs`, `path`), plus the

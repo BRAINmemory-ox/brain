@@ -81,8 +81,21 @@ NEURON is not an independently trained foundation model. Its distinction is
 the persistent context and product infrastructure built around existing model
 capabilities.
 
-Usage limits may apply. AI output can be wrong and should be verified before
-it informs a consequential decision.
+At request time, NEURON:
+
+1. Accepts a message scoped to a wallet.
+2. Runs BRAIN retrieval against that wallet's memory store.
+3. Builds model context from the conversation and selected facts.
+4. Sends the request to a third-party foundation model.
+5. Returns the model's response.
+
+BRAIN owns the surrounding product surface: the memory store, wallet
+isolation, dashboard, session management, and application logic. NEURON does
+not train or host its own base model.
+
+Daily fair-use limits may apply. External model output can be inaccurate,
+inconsistent, or stale, and should be verified before it informs a
+consequential decision.
 
 ## 03. Tokenomics — Computational Economics
 

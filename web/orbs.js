@@ -43,9 +43,7 @@
   }
 
   var W = 0, H = 0, DPR = 1;
-  var frames = [];        // functions that draw one frame
-  var t0 = performance.now();
-  var last = t0;
+  var last = performance.now();
   var raf = 0;
 
   /* ---------- LAYER 1: orbs in a cascade ---------- */
@@ -92,8 +90,6 @@
     return {
       x: startX,
       y: startY,
-      px: startX,
-      py: startY,
       sp: rnd(46, 130),
       wob: rnd(0, Math.PI * 2),
       wobSp: rnd(1.2, 3.4),
@@ -164,7 +160,6 @@
       var perpX = -dy / d, perpY = dx / d;
       var off = Math.sin(b.wob) * b.wobAmp;
 
-      b.px = b.x; b.py = b.y;
       b.x += vx * dt + perpX * off * dt * 3;
       b.y += vy * dt + perpY * off * dt * 3;
 

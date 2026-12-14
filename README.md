@@ -112,8 +112,8 @@ The trading fee schedule is **4% in total**:
 | BRAIN | 3% |
 | **Total** | **4%** |
 
-BRAIN's share is allocated to computational infrastructure and continued
-BRAIN development.
+BRAIN's share funds computational infrastructure, continued
+BRAIN development, and support for projects built with BRAIN.
 
 Official contract addresses are published only through BRAIN's official
 channels.

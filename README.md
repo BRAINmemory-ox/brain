@@ -228,7 +228,7 @@ credentials, or other sensitive material into the hosted environment.
 
 BRAIN is in active development. NEURON chat and agent inference are the
 primary product; persistent wallet-scoped memory is the supporting context
-system. NEURON Video and NEURON Voice are live in production. Next: a 100% in-house BRAIN model, funded by BRAIN and its fees as a future goal. NEURON today uses third-party models; this is not NEURON's current model. This repository publishes selected technical components for public
+system. NEURON Video and NEURON Voice are live in production. Next: the 3D NEURON pet in the dashboard, then the Chrome extension with the pet, currently in validation and not yet published. The long-term goal is a 100% in-house BRAIN model, funded by BRAIN and its fees. NEURON today uses third-party models; this is not NEURON's current model. This repository publishes selected technical components for public
 review.
 
 ## 07. License

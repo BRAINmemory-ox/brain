@@ -16,3 +16,8 @@
 - NEURON Video live in production for qualifying holders, in the NEURON chat (Video toggle next to Web, with an in-thread player and Download), in the dashboard panel, and through the API with a wallet-bound agent API key.
 - API: POST /v1/videos, GET /v1/videos/{id}, and GET /v1/videos/{id}/content.
 - Asynchronous wallet-scoped jobs: 4 seconds, 720p, 16:9, five videos per wallet per day, one at a time, with a shared chat, dashboard, and API limit.
+## 2026-12-15 — NEURON Voice
+
+- NEURON Voice live in production for qualifying holders: voice notes of up to 60 seconds in the dashboard chat, transcribed in the thread.
+- One NEURON for text and voice: the same conversation, wallet memory, web search, and limits. The reply is a single answer, shown as text and read back as a playable voice note in the same language.
+- Thirty voice notes per wallet per day. Audio is not stored on the server.

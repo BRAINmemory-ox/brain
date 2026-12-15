@@ -147,8 +147,12 @@ No internal
 allocation, reward amount, selection schedule, or guaranteed payout is
 published here.
 
-Official contract addresses are published only through BRAIN's official
-channels.
+The official $BRAIN contract on Robinhood Chain (chain ID 4663) is
+`0x666a2ac81cd89e30a7dd980bc8f077c3f83ae6f6`.
+
+Use only contract addresses published through BRAIN's official channels:
+[brain.archi](https://brain.archi/), [@Brainmemory_ai](https://x.com/Brainmemory_ai),
+and this repository.
 
 ## 04. Repository Architecture
 

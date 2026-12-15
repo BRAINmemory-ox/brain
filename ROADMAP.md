@@ -1,0 +1,31 @@
+# BRAIN Roadmap
+
+BRAIN is an AI lab. NEURON inference comes first; persistent wallet memory is the supporting context system. No dates are published here: phases ship when they are verified in production.
+
+## Phase 1 — NEURON, live
+
+Zero-cost AI inference for qualifying $BRAIN holders: browser chat, compatible development agents through /v1, an MCP interface, and persistent wallet-scoped memory across chats and sessions. Daily fair-use limits apply.
+
+## Phase 2 — Voice
+
+Voice commands in the NEURON dashboard.
+
+## Phase 3 — Images
+
+Image generation for qualifying holders, inside the same wallet-bound dashboard.
+
+## Phase 4 — Video, live
+
+Qualifying holders generate 4-second, 720p, 16:9 video in the NEURON dashboard or through the API with a wallet-bound agent API key: POST /v1/videos, GET /v1/videos/{id}, and GET /v1/videos/{id}/content. Jobs are asynchronous and wallet-scoped, with two videos per wallet per day, one at a time, and a shared dashboard and API limit.
+
+## Phase 5 — Multimodal agents
+
+Agents that work across text, vision, and audio with persistent wallet memory.
+
+## Phase 6 — Developer support
+
+A portion of BRAIN fee revenue supports developers building high-value applications with BRAIN. No internal allocation, amount, or schedule is published.
+
+## Phase 7 — In-house model
+
+Long-term goal: a 100% in-house BRAIN model, funded by BRAIN and its fees. NEURON today uses third-party foundation models; BRAIN owns the wallet identity, dashboard, memory, sessions, endpoint, and application logic around that call.

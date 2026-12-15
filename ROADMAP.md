@@ -14,9 +14,9 @@ Voice commands in the NEURON dashboard.
 
 Image generation for qualifying holders, inside the same wallet-bound dashboard.
 
-## Phase 4 — Video
+## Phase 4 — Video, live
 
-Short-form video generation for qualifying holders, with server-side fair-use limits.
+Qualifying holders generate 4-second, 720p, 16:9 video in the NEURON dashboard or through the API with a wallet-bound agent API key: POST /v1/videos, GET /v1/videos/{id}, and GET /v1/videos/{id}/content. Jobs are asynchronous and wallet-scoped, with two videos per wallet per day, one at a time, and a shared dashboard and API limit.
 
 ## Phase 5 — Multimodal agents
 

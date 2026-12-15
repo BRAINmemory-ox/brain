@@ -44,6 +44,8 @@ NEURON is available through two product surfaces:
   to the NEURON `/v1` endpoint with a wallet-bound API key and the `neuron`
   model identifier. The hosted service also exposes an MCP surface.
 
+NEURON Video and NEURON Voice are live for qualifying holders. Video: 4-second, 720p, 16:9 clips in the chat, the dashboard panel, or through the API, five per wallet per day. Voice: notes of up to 60 seconds in the chat, transcribed and answered by the same NEURON — same conversation, wallet memory, and web search — as one reply in text and voice, thirty per wallet per day. Audio is not stored on the server.
+
 Compatibility depends on the request format supported by each client. BRAIN
 does not claim that every development agent has been tested.
 
@@ -226,7 +228,7 @@ credentials, or other sensitive material into the hosted environment.
 
 BRAIN is in active development. NEURON chat and agent inference are the
 primary product; persistent wallet-scoped memory is the supporting context
-system. Next: a 100% in-house BRAIN model, funded by BRAIN and its fees as a future goal. NEURON today uses third-party models; this is not NEURON's current model. This repository publishes selected technical components for public
+system. NEURON Video and NEURON Voice are live in production. Next: a 100% in-house BRAIN model, funded by BRAIN and its fees as a future goal. NEURON today uses third-party models; this is not NEURON's current model. This repository publishes selected technical components for public
 review.
 
 ## 07. License

@@ -1,0 +1,12 @@
+# Changelog
+
+## 2026-12-14 — Launch
+
+- $BRAIN launched on Robinhood Chain (chain ID 4663). Official contract: `0x666a2ac81cd89e30a7dd980bc8f077c3f83ae6f6`.
+- Holder access enabled in production: at least 0.1% of total $BRAIN supply, with daily fair-use limits.
+- NEURON live in the web dashboard: streaming chat, code-scoped web search with citations when returned, compatible development agents through /v1, and an MCP interface.
+- One claimed development agent per wallet, enforced server-side.
+- Persistent wallet-scoped memory: explicit facts, partition-local lexical retrieval, user-governed deletion.
+- Daily per-wallet inference limits enforced before upstream calls, sanitized upstream errors, and security headers.
+- Public roadmap published on brain.archi.
+- This repository publishes selected technical components for public review, not the complete hosted production service.

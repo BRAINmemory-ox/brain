@@ -6,9 +6,9 @@ BRAIN is an AI lab. NEURON inference comes first; persistent wallet memory is th
 
 Zero-cost AI inference for qualifying $BRAIN holders: browser chat, compatible development agents through /v1, an MCP interface, and persistent wallet-scoped memory across chats and sessions. Daily fair-use limits apply.
 
-## Phase 2 — Voice
+## Phase 2 — Voice, live
 
-Voice commands in the NEURON dashboard.
+Voice notes in the NEURON dashboard: record up to 60 seconds, NEURON transcribes it and answers in the same conversation, with wallet memory and web search, as one reply shown in text and read back as a voice note. Thirty voice notes per wallet per day; audio is not stored on the server.
 
 ## Phase 3 — Images
 

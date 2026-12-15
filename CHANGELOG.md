@@ -13,6 +13,6 @@
 
 ## 2026-12-15 — NEURON Video
 
-- NEURON Video live in production for qualifying holders, in the dashboard and through the API with a wallet-bound agent API key.
+- NEURON Video live in production for qualifying holders, in the NEURON chat (Video toggle next to Web, with an in-thread player and Download), in the dashboard panel, and through the API with a wallet-bound agent API key.
 - API: POST /v1/videos, GET /v1/videos/{id}, and GET /v1/videos/{id}/content.
-- Asynchronous wallet-scoped jobs: 4 seconds, 720p, 16:9, two videos per wallet per day, one at a time, with a shared dashboard and API limit.
+- Asynchronous wallet-scoped jobs: 4 seconds, 720p, 16:9, five videos per wallet per day, one at a time, with a shared chat, dashboard, and API limit.

@@ -36,13 +36,14 @@ NEURON is BRAIN's inference system. Its access model provides free AI
 inference tokens to qualifying holders under the balance rule and daily
 fair-use limits described below.
 
-NEURON is available through two product surfaces:
+NEURON is available through three product surfaces:
 
 - **Chat:** a browser-based dashboard authenticated by wallet message
   signature, with no on-chain transaction and no gas.
 - **Development agents:** compatible agents can send programmatic requests
   to the NEURON `/v1` endpoint with a wallet-bound API key and the `neuron`
   model identifier. The hosted service also exposes an MCP surface.
+- **Chrome extension:** the official [BRAIN — NEURON extension](https://chromewebstore.google.com/detail/brain-%E2%80%94-neuron/hgmjnpomhbagjfojoejdippeglhgelgh)   brings NEURON to a Chrome side panel, with Brainy, the 3D NEURON mascot,   inside: zero-cost inference and persistent wallet memory for holders of at   least 0.1% of $BRAIN supply. The page you are on is read only when both   Current page and Agent tools are on.
 
 NEURON Video and NEURON Voice are live for qualifying holders. Video: 4-second, 720p, 16:9 clips in the chat, the dashboard panel, or through the API, five per wallet per day. Voice: notes of up to 60 seconds in the chat, transcribed and answered by the same NEURON — same conversation, wallet memory, and web search — as one reply in text and voice, thirty per wallet per day. Audio is not stored on the server.
 
@@ -228,7 +229,7 @@ credentials, or other sensitive material into the hosted environment.
 
 BRAIN is in active development. NEURON chat and agent inference are the
 primary product; persistent wallet-scoped memory is the supporting context
-system. NEURON Video and NEURON Voice are live in production. Next: the 3D NEURON mascot in the dashboard, then the Chrome extension with the mascot inside, currently in validation and not yet published. The long-term goal is a 100% in-house BRAIN model, funded by BRAIN and its fees. NEURON today uses third-party models; this is not NEURON's current model. This repository publishes selected technical components for public
+system. NEURON Video and NEURON Voice are live in production. Brainy, the 3D NEURON mascot, is live in the dashboard, and the official BRAIN — NEURON Chrome extension is live in the [Chrome Web Store](https://chromewebstore.google.com/detail/brain-%E2%80%94-neuron/hgmjnpomhbagjfojoejdippeglhgelgh) with the mascot inside, for holders of at least 0.1% of $BRAIN supply; the page you are on is read only when both Current page and Agent tools are on. The long-term goal is a 100% in-house BRAIN model, funded by BRAIN and its fees. NEURON today uses third-party models; this is not NEURON's current model. This repository publishes selected technical components for public
 review.
 
 ## 07. License

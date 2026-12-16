@@ -14,15 +14,15 @@ Qualifying holders generate 4-second, 720p, 16:9 video in the NEURON chat (Video
 
 Voice notes in the NEURON dashboard: record up to 60 seconds, NEURON transcribes it and answers in the same conversation, with wallet memory and web search, as one reply shown in text and read back as a voice note. Thirty voice notes per wallet per day; audio is not stored on the server.
 
-## Phase 4 — The NEURON mascot, next
+## Phase 4 — Brainy, the NEURON mascot, live
 
-A 3D companion for the dashboard. It walks, sits, and works alongside NEURON while it generates — a living presence for the model, not a static avatar.
+Brainy is live in the dashboard. The 3D NEURON mascot walks, sits, and works alongside NEURON while it generates — a living presence for the model, not a static avatar.
 
-## Phase 5 — Chrome extension, in validation
+## Phase 5 — Chrome extension, live
 
-NEURON in a Chrome side panel, with the mascot inside: chat, wallet memory, and the current page only when the user switches it on, with user approval for page actions. Built and being validated for the Chrome Web Store; not yet published.
+NEURON in a Chrome side panel, with the mascot inside: zero-cost inference, persistent wallet memory, and the page you are on when both Current page and Agent tools are on. Live in the [Chrome Web Store](https://chromewebstore.google.com/detail/brain-%E2%80%94-neuron/hgmjnpomhbagjfojoejdippeglhgelgh) for holders of at least 0.1% of $BRAIN supply.
 
-## Phase 6 — Images
+## Phase 6 — Images, next
 
 Image generation for qualifying holders, inside the same wallet-bound dashboard.
 

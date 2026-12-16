@@ -21,3 +21,9 @@
 - NEURON Voice live in production for qualifying holders: voice notes of up to 60 seconds in the dashboard chat, transcribed in the thread.
 - One NEURON for text and voice: the same conversation, wallet memory, web search, and limits. The reply is a single answer, shown as text and read back as a playable voice note in the same language.
 - Thirty voice notes per wallet per day. Audio is not stored on the server.
+
+## 2026-12-16 — Brainy and the Chrome extension
+
+- Brainy, the 3D NEURON mascot, is live in the dashboard: it walks, sits, and works alongside NEURON while it generates.
+- The official BRAIN — NEURON Chrome extension v1.2.0 is live in the [Chrome Web Store](https://chromewebstore.google.com/detail/brain-%E2%80%94-neuron/hgmjnpomhbagjfojoejdippeglhgelgh) with the mascot inside, for holders of at least 0.1% of $BRAIN supply.
+- The extension reads the page you are on only when both Current page and Agent tools are on.

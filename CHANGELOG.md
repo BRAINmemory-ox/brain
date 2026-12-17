@@ -44,3 +44,8 @@
 - The same wallet, Mr. Tradey agent, and paper book work in the dashboard, in Tradey Arena, and in the Chrome extension.
 - The How Mr. Tradey works tutorial is live, with 7 steps: connect and sign, hatch and set style, start a drill, complete 8 drills, open the paper portfolio, correct each decision, and check what it learned.
 - Competitions are next. They are paper only.
+
+## 2026-12-17 — Tradey Arena Competitions and Mr. Tradey on the web
+- Tradey Arena Competitions are live, with a real paper ranking by wallet: paper PnL, closed trades, win rate, and XP. Paper only: no real orders, no prizes.
+- Mr. Tradey now works fully on the web, without the Chrome extension: the `/trade` commands also route inside the dashboard web chat. The Chrome extension is an additional surface for the same agent.
+

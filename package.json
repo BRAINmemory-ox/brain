@@ -5,9 +5,8 @@
   "description": "BRAIN AI lab. Zero-Cost AI Inference & Persistent Memory.",
   "homepage": "https://brain.archi",
   "license": "MIT",
-  "type": "module",
   "scripts": {
-    "test": "node --test test/*.test.mjs"
+    "test": "node test/run.js"
   },
   "engines": {
     "node": ">=20"

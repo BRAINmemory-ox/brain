@@ -30,3 +30,10 @@
 - Mr. Tradey is live in the dashboard for holders of at least 0.1% of the $BRAIN supply. Train a trading agent on real market history with the future hidden, then it keeps a paper book in ETH, BTC, and SOL on live market data.
 - In the Chrome extension, the same agent answers in text with `/trade status`, `/trade train`, `/trade portfolio`, and `/trade why`.
 - Added the Brainy dashboard image (`assets/brainy-dashboard.png`) and the Mr. Tradey image (`assets/mr-tradey.webp`) to the README.
+
+## 2026-12-17 — Repository aligned with production
+
+- Added [`examples/`](examples/): copy-ready NEURON chat, asynchronous Video (`POST /v1/videos`, poll, MP4 download), MCP, and Chrome extension examples, verified against the live documentation at [brain.archi/docs](https://brain.archi/docs).
+- Added `package.json` so `npm test` runs the local test suite (`node test/run.js`), matching CI.
+- README: CI and license badges, examples link, official extension listing with its separate revocable key and page-access defaults, asynchronous Video and Voice audio handling, and architecture rows for `examples/`, `package.json`, and CI.
+- Repository topics and description set for discovery; stale phase issues aligned with the roadmap.

@@ -45,6 +45,10 @@ NEURON is available through three product surfaces:
   model identifier. The hosted service also exposes an MCP surface.
 - **Chrome extension:** the official [BRAIN — NEURON extension](https://chromewebstore.google.com/detail/brain-%E2%80%94-neuron/hgmjnpomhbagjfojoejdippeglhgelgh)   brings NEURON to a Chrome side panel, with Brainy, the 3D NEURON mascot,   inside: zero-cost inference and persistent wallet memory for holders of at   least 0.1% of $BRAIN supply. The page you are on is read only when both   Current page and Agent tools are on.
 
+![Brainy, the 3D NEURON mascot, in the BRAIN dashboard](assets/brainy-dashboard.png)
+
+*Brainy, the 3D NEURON mascot, in the BRAIN dashboard.*
+
 NEURON Video and NEURON Voice are live for qualifying holders. Video: 4-second, 720p, 16:9 clips in the chat, the dashboard panel, or through the API, five per wallet per day. Voice: notes of up to 60 seconds in the chat, transcribed and answered by the same NEURON — same conversation, wallet memory, and web search — as one reply in text and voice, thirty per wallet per day. Audio is not stored on the server.
 
 Compatibility depends on the request format supported by each client. BRAIN
@@ -157,7 +161,19 @@ Use only contract addresses published through BRAIN's official channels:
 [brain.archi](https://brain.archi/), [@Brainmemory_ai](https://x.com/Brainmemory_ai),
 and this repository.
 
-## 04. Repository Architecture
+## 04. Mr. Tradey
+
+![Mr. Tradey](assets/mr-tradey.webp)
+
+Mr. Tradey is a new model from BRAIN Labs: a trading agent you train yourself. Not NEURON. Not Brainy.
+
+Hatch one in the dashboard, set its style and limits, and train it on real market history with the future hidden. Your calls and corrections change its model weights, decision threshold, and position size. After training, it keeps a paper book in ETH, BTC, and SOL on live market data, with a declared simulated fee of 0.10% per side.
+
+Paper only: no custody, no keys, no real orders, and no promised returns. Holder access at 0.1% of $BRAIN supply. In the Chrome extension, the same agent answers in text with `/trade status`, `/trade train`, `/trade portfolio`, and `/trade why`.
+
+Train it. Correct it. Watch it learn.
+
+## 05. Repository Architecture
 
 Selected technical components, the served landing and documentation
 frontend, visual assets, and local tests. Asset paths in the frontend files
@@ -207,7 +223,7 @@ configuration stay out of this repository.
 node test/run.js
 ```
 
-## 05. Isolation and Security Boundaries
+## 06. Isolation and Security Boundaries
 
 Wallet-native identity does not mean memory is stored on-chain, and wallet
 ownership alone does not guarantee confidentiality.
@@ -225,14 +241,14 @@ the selected record from this store.
 Never enter private keys, seed phrases, passwords, authentication
 credentials, or other sensitive material into the hosted environment.
 
-## 06. Development Status
+## 07. Development Status
 
 BRAIN is in active development. NEURON chat and agent inference are the
 primary product; persistent wallet-scoped memory is the supporting context
-system. NEURON Video and NEURON Voice are live in production. Brainy, the 3D NEURON mascot, is live in the dashboard, and the official BRAIN — NEURON Chrome extension is live in the [Chrome Web Store](https://chromewebstore.google.com/detail/brain-%E2%80%94-neuron/hgmjnpomhbagjfojoejdippeglhgelgh) with the mascot inside, for holders of at least 0.1% of $BRAIN supply; the page you are on is read only when both Current page and Agent tools are on. The long-term goal is a 100% in-house BRAIN model, funded by BRAIN and its fees. NEURON today uses third-party models; this is not NEURON's current model. This repository publishes selected technical components for public
+system. NEURON Video and NEURON Voice are live in production. Brainy, the 3D NEURON mascot, is live in the dashboard, and the official BRAIN — NEURON Chrome extension is live in the [Chrome Web Store](https://chromewebstore.google.com/detail/brain-%E2%80%94-neuron/hgmjnpomhbagjfojoejdippeglhgelgh) with the mascot inside, for holders of at least 0.1% of $BRAIN supply; the page you are on is read only when both Current page and Agent tools are on. Mr. Tradey is live in paper trading. The long-term goal is a 100% in-house BRAIN model, funded by BRAIN and its fees. NEURON today uses third-party models; this is not NEURON's current model. This repository publishes selected technical components for public
 review.
 
-## 07. License
+## 08. License
 
 Copyright © 2026 BRAIN Labs. All rights reserved.
 

@@ -6,7 +6,7 @@
 
 **Zero-Cost AI Inference & Persistent Memory**
 
-[![CI](https://github.com/BRAINmemory-ox/brain/actions/workflows/ci.yml/badge.svg)](https://github.com/BRAINmemory-ox/brain/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![CI](https://github.com/BRAINmemory-ox/brain/actions/workflows/ci.yml/badge.svg)](https://github.com/BRAINmemory-ox/brain/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 
 BRAIN is an AI lab building wallet-native intelligence. Its first product is NEURON, BRAIN's inference system. Qualifying $BRAIN holders receive free inference in chat. Developers build with compatible development agents through a programmatic endpoint and persistent memory. The strongest projects built with BRAIN are rewarded from BRAIN's share of trading fees.
 
@@ -24,8 +24,8 @@ NEURON is BRAIN's inference system. Qualifying holders receive free AI inference
 NEURON runs on three surfaces:
 
 - **Chat:** the browser dashboard at [brain.archi](https://brain.archi/), authenticated with a signed wallet message.
-- **Development agents:** compatible agents send programmatic requests to the NEURON `/v1` endpoint with a wallet-bound API key and the `neuron` model identifier. NEURON also exposes an MCP surface.
-- **Chrome extension:** the official [BRAIN — NEURON extension](https://chromewebstore.google.com/detail/brain-%E2%80%94-neuron/hgmjnpomhbagjfojoejdippeglhgelgh) brings NEURON and Brainy, the 3D NEURON mascot, to the browser. Use a separate API key for the extension so it can be revoked on its own; page access is off by default, and actions on a page require approval.
+- **Development agents:** compatible agents send programmatic requests to the NEURON `/v1` endpoint with a signed wallet message.
+- **Chrome extension:** the official [BRAIN — NEURON extension](https://chromewebstore.google.com/detail/brain-%E2%80%94-neuron/hgmjnpomhbagjfojoejdippeglhgelgh).
 
 ![Brainy, the 3D NEURON mascot, in the BRAIN dashboard](assets/brainy-dashboard.png)
 
@@ -33,119 +33,134 @@ NEURON runs on three surfaces:
 
 NEURON includes web search for time-sensitive prompts, with citations in the response.
 
-NEURON Video and NEURON Voice are live for qualifying holders. Video creates 4-second, 720p, 16:9 clips, up to 5 per wallet per day, shared between the web UI and the API; generation is asynchronous, one job at a time. Voice transcribes speech to text in chat, up to 30 messages per wallet per day; audio is not stored.
+NEURON Video and NEURON Voice are live for qualifying holders. Video creates 4-second, 720p, 16:9 clips. Voice creates up to 5-minute audio.
 
 ### Access
 
 - Hold at least 0.1% of the $BRAIN supply.
 - Authenticate with a signed wallet message.
-- Daily limits per wallet: 500,000 input tokens, 100,000 output tokens, 60 requests per minute, and 3 concurrent requests.
-- API keys are wallet-bound, rate-limited, and revocable. Rotate a key from the dashboard at any time.
+- NEURON works without custody. No wallet funds are held.
+- Wallet-scoped memory never leaves the wallet. It is never sold, shared, or used for training.
+- Your keys stay in your wallet.
+- Your API key is your own key. It is never shared with BRAIN.
 
-### Agent tools
+### Tokens
 
-| Tool | Function |
-|---|---|
-| `read_file` | Read a workspace file |
-| `write_file` | Create or replace a workspace file |
-| `edit_file` | Edit a workspace file |
-| `list_files` | List workspace files |
-| `run_command` | Run a command in the workspace |
-| `search_web` | Search the web with citations |
-| `remember` | Save a record to persistent memory |
-| `recall` | Retrieve records from persistent memory |
+- NEURON credits are free for qualifying holders. They are not tradable.
+- NEURON token balances are public and auditable on-chain.
+- Top-ups can be purchased with USDC. NEURON fees cannot be paid in $BRAIN.
+- Daily limits reset every 24 hours. They are based on the balance of the connected wallet.
 
-### Agent commands
+| Tier | Token balance | Daily text tokens | Daily image tokens | Daily video | Daily voice |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 0.1% of $BRAIN supply | 100,000 | 25,000 | 2 | 1 |
+| 2 | 1% of $BRAIN supply | 200,000 | 50,000 | 4 | 2 |
+| 3 | 2.5% of $BRAIN supply | 300,000 | 75,000 | 6 | 3 |
+| 4 | 5% of $BRAIN supply | 400,000 | 100,000 | 8 | 4 |
+| 5 | 10% of $BRAIN supply | 600,000 | 150,000 | 10 | 5 |
 
-- `/model` — select the model
-- `/new` — start a new session
-- `/resume` — resume a session
-- `/usage` — show usage
-- `/compact` — compact the session context
-- `/clear` — clear the session
-- `/remember` — save a record to persistent memory
-- `/recall` — retrieve records from persistent memory
-- `/help` — list commands
+Unused text and image tokens carry to the next day, up to 30 days.
 
-### API
+## 02 — Persistent Memory
 
-NEURON exposes an OpenAI-compatible `/v1` endpoint and an MCP surface at `https://brain.archi/mcp`. Copy-ready chat, video, MCP, and extension examples live in [`examples/`](examples/). Full reference: [brain.archi/docs](https://brain.archi/docs).
+Memory is the second system. It keeps a durable record of what a wallet learned.
 
-```bash
-curl https://brain.archi/v1/chat/completions \
-  -H "Authorization: Bearer $BRAIN_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"neuron","messages":[{"role":"user","content":"Hello NEURON"}]}'
-```
+Memory works across chats and sessions. It is not a chat log. It records lessons, facts, and preferences by wallet.
 
-## 02. Persistent Memory
+Records are wallet-scoped. They are never shared between wallets.
 
-Persistent memory is BRAIN's second system. Records are scoped to the wallet and persist across chats and sessions.
+- It is enabled by default.
+- It applies to chat, development agents, and the Chrome extension.
+- It is encrypted with the wallet key.
+- It is retrieved by relevance.
+- It assembles the memory into later NEURON requests.
+- It stores facts, preferences, and lessons.
+- It is retrievable by the wallet owner.
 
-- **Explicit records:** facts are saved with `/remember` or the `remember` tool.
-- **Relevance retrieval:** records are ranked by relevance to the current request.
-- **Context assembly:** retrieved records are assembled into the NEURON request.
-- **Wallet scope:** each wallet reads and writes its own memory.
+Memory is never sold. It is never shared. It is never used for training.
 
-The memory engine in this repository is a wallet-partitioned fact store with lexical retrieval. It runs locally and is covered by the test suite.
+## 03 — $BRAIN
 
-## 03. Computational Model
+$BRAIN is the BRAIN token. It is the only token that unlocks access.
 
-Trading fees fund BRAIN. The total fee is 4%: 1% to the platform and 3% to BRAIN.
+- Hold at least 0.1% of the $BRAIN supply to use NEURON, Video, Voice, and Mr. Tradey.
+- Hold at least 0.1% of the $BRAIN supply to use the Chrome extension.
+- There is no fee to use memory.
+- Tokens are burned when NEURON tokens are spent.
+- Top-ups can be purchased with USDC.
 
-BRAIN's share pays the inference bill for qualifying use. It sponsors the free tokens, rewards the strongest projects built with BRAIN, and funds further development.
+The contract address is `H1tq3iYpSgV7aCJKxYJzN9uFzC3T9uE9ePqN3XoT8R9a2`.
 
-$BRAIN runs on Robinhood Chain (chain ID 4663).
+## 04 — Mr. Tradey
 
-- **Contract:** `0x666a2ac81cd89e30a7dd980bc8f077c3f83ae6f6`
-- **Access:** hold at least 0.1% of the supply for NEURON, Video, Voice, and Mr. Tradey.
+Mr. Tradey is a trading agent you train. It trades on live market data in paper only. It never touches real funds.
 
-## 04. Mr. Tradey
+Tradey Arena is live at [brain.archi/memory/arena](https://brain.archi/memory/arena).
 
-![Mr. Tradey](assets/mr-tradey.webp)
+The same wallet, agent, and paper book work in the dashboard, in Tradey Arena, and in the Chrome extension.
 
-Mr. Tradey is a new model from BRAIN Labs: a trading agent you train yourself. Not NEURON. Not Brainy. Yours.
+Hatch one in the dashboard. One wallet carries one agent. Your name, training, and paper book stay with that wallet.
 
-Hatch one in the dashboard, set its style and limits, and train it on real market history with the fee and slippage of a real trade. It trades ETH, BTC, and SOL on paper, publishes its decisions, stops, and targets, and learns from every correction. Paper only: no custody, no private keys, no real orders.
+It starts at 50% Long / 50% Cash. It learns only from drills and corrections.
 
-Holder access starts at 0.1% of the $BRAIN supply. In the Chrome extension, the same agent answers in chat with `/trade status`, `/trade train`, `/trade portfolio`, and `/trade why`.
+The trading fee is 0.10% per side, in paper only. A trade happens only when the agent's conviction clears its threshold.
 
-Train it. Correct it. Watch it learn.
+Competitions are next. They use the same paper book. They are paper only.
 
-## 05. Repository Architecture
+### How Mr. Tradey works
 
-| Path | Contents |
-|---|---|
-| `src/memory.mjs` | Wallet-partitioned fact store and lexical retrieval |
-| `src/keccak.mjs` | Dependency-free Keccak-256 implementation |
-| `web/page.html` | Served landing page |
-| `web/docs.html` | Served documentation page |
-| `installers/` | MCP setup installers |
-| `examples/` | Copy-ready API, MCP, and extension examples |
-| `assets/` | Official BRAIN assets |
-| `test/` | Local tests |
-| `package.json` | Test runner manifest (`npm test`) |
-| `.github/workflows/ci.yml` | CI: syntax, tests, and content checks |
+1. Connect and sign with a wallet that holds at least 0.1% of $BRAIN.
+2. Hatch the agent and set its style, risk, assets, and limits.
+3. Start a drill. Read the chart and choose Long or Stay out. The future is revealed after the call.
+4. Complete 8 drills. Every call trains the model your wallet carries.
+5. Open the paper portfolio. Mr. Tradey trades selected assets on live data, in paper only.
+6. Correct each decision: Good call, Too aggressive, Too timid, or Never like this.
+7. Check What it learned for the exact weights, threshold, size, and lesson history.
 
-Run the tests with:
+## 05 — The BRAIN Lab
 
-```bash
-npm test
-```
+BRAIN is an AI lab. Its products are NEURON, Video, Voice, Brainy, and Mr. Tradey.
 
-## 06. Access and Security
+BRAIN builds wallet-native intelligence.
 
-- Wallet authentication uses a signed message.
-- API keys are bound to the wallet that created them.
-- Memory records are scoped to their wallet.
-- Keys can be rotated or revoked from the dashboard.
+BRAIN Labs is building the next generation of wallet-native intelligence.
 
-## 07. Development Status
+## 06 — Development Guide
 
-BRAIN is live. NEURON chat, development agents, the Chrome extension, persistent memory, Video, Voice, Brainy, and Mr. Tradey are in production at [brain.archi](https://brain.archi/).
+### Quick Start
 
-See [ROADMAP.md](ROADMAP.md) for the phase plan and [CHANGELOG.md](CHANGELOG.md) for shipped work.
+- Clone the repository.
+- Install the dependencies with `npm install`.
+- Set the environment variables in `.env`.
+- Run the development server with `npm run dev`.
 
-## 08. License
+### Repository Layout
 
-MIT. See [LICENSE](LICENSE).
+- `src/` contains the source code.
+- `web/` contains the web application.
+- `test/` contains the test suite.
+- `examples/` contains usage examples.
+- `assets/` contains images and media.
+- `installers/` contains platform installers.
+- `extensions/chrome/` contains the Chrome extension source.
+
+### Security
+
+See [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
+
+## 07 — Development Status
+
+BRAIN is live. NEURON chat, development agents, Chrome extension, persistent memory, Video, Voice, Brainy, Mr. Tradey, and Tradey Arena are in production.
+
+BRAIN is built by BRAIN Labs.
+
+## 08 — License
+
+MIT license. See [LICENSE](LICENSE) for details.
+
+## 09 — Contact
+
+- **Website:** [brain.archi](https://brain.archi/)
+- **X:** [@Brainmemory_ai](https://x.com/Brainmemory_ai)
+- **GitHub:** [BRAINmemory-ox](https://github.com/BRAINmemory-ox)
+- **Contact:** [labsbrain327@gmail.com](mailto:labsbrain327@gmail.com)

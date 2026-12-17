@@ -157,7 +157,7 @@ Mr. Tradey is a new model from BRAIN Labs: a trading agent you train yourself. N
 
 Hatch one in the dashboard, set its style and limits, and train it on real market history with the fee and slippage of a real trade. It trades ETH, BTC, and SOL on paper, publishes its decisions, stops, and targets, and learns from every correction. Paper only: no custody, no private keys, no real orders.
 
-Holder access starts at 0.1% of the $BRAIN supply. In the Chrome extension, the same agent answers in chat with `/trade status`, `/trade train`, `/trade portfolio`, and `/trade why`.
+Holder access starts at 0.1% of the $BRAIN supply. In the dashboard web chat, the same agent answers in chat with `/trade status`, `/trade train`, `/trade portfolio`, and `/trade why`. The Chrome extension is an additional surface for the same agent.
 
 Train it. Correct it. Watch it learn.
 
@@ -167,7 +167,7 @@ The same wallet, agent, and paper book work in the dashboard, in Tradey Arena, a
 
 The trading fee is 0.10% per side, in paper only.
 
-Competitions are next. They use the same paper book. They are paper only.
+Competitions are live in Tradey Arena, with a real paper ranking by wallet: paper PnL, closed trades, win rate, and XP. They use the same paper book. They are paper only: no real orders, no prizes.
 
 ### How Mr. Tradey works
 

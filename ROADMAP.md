@@ -22,18 +22,22 @@ Brainy is live in the dashboard. The 3D NEURON mascot walks, sits, and works alo
 
 NEURON in a Chrome side panel, with the mascot inside: zero-cost inference, persistent wallet memory, and the page you are on when both Current page and Agent tools are on. Live in the [Chrome Web Store](https://chromewebstore.google.com/detail/brain-%E2%80%94-neuron/hgmjnpomhbagjfojoejdippeglhgelgh) for holders of at least 0.1% of $BRAIN supply.
 
-## Phase 6 — Images, next
+## Phase 6 — Mr. Tradey, live
+
+Mr. Tradey is a trading agent you train yourself in the dashboard on real market history with the future hidden. After training, it keeps a paper book in ETH, BTC, and SOL on live market data. Paper only: no custody, no keys, and no real orders. Holder access at 0.1% of $BRAIN supply, with `/trade` commands in the Chrome extension.
+
+## Phase 7 — Images, next
 
 Image generation for qualifying holders, inside the same wallet-bound dashboard.
 
-## Phase 7 — Multimodal agents
+## Phase 8 — Multimodal agents
 
 Agents that work across text, vision, and audio with persistent wallet memory.
 
-## Phase 8 — Developer support
+## Phase 9 — Developer support
 
 A portion of BRAIN fee revenue supports developers building high-value applications with BRAIN. No internal allocation, amount, or schedule is published.
 
-## Phase 9 — In-house model
+## Phase 10 — In-house model
 
 Long-term goal: a 100% in-house BRAIN model, funded by BRAIN and its fees. NEURON today uses third-party foundation models; BRAIN owns the wallet identity, dashboard, memory, sessions, endpoint, and application logic around that call.

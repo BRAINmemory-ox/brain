@@ -37,3 +37,10 @@
 - Added `package.json` so `npm test` runs the local test suite (`node test/run.js`), matching CI.
 - README: CI and license badges, examples link, official extension listing with its separate revocable key and page-access defaults, asynchronous Video and Voice audio handling, and architecture rows for `examples/`, `package.json`, and CI.
 - Repository topics and description set for discovery; stale phase issues aligned with the roadmap.
+
+## 2026-12-17 — Tradey Arena
+
+- Tradey Arena is live at [brain.archi/memory/arena](https://brain.archi/memory/arena).
+- The same wallet, Mr. Tradey agent, and paper book work in the dashboard, in Tradey Arena, and in the Chrome extension.
+- The How Mr. Tradey works tutorial is live, with 7 steps: connect and sign, hatch and set style, start a drill, complete 8 drills, open the paper portfolio, correct each decision, and check what it learned.
+- Competitions are next. They are paper only.

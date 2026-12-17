@@ -102,7 +102,7 @@ $BRAIN runs on Robinhood Chain (chain ID 4663).
 
 ## 04. Mr. Tradey
 
-![Mr. Tradey](assets/mr-tradey.png)
+![Mr. Tradey](assets/mr-tradey.webp)
 
 Mr. Tradey is a new model from BRAIN Labs: a trading agent you train yourself. Not NEURON. Not Brainy. Yours.
 

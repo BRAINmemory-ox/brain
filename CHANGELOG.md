@@ -27,3 +27,9 @@
 - Brainy, the 3D NEURON mascot, is live in the dashboard: it walks, sits, and works alongside NEURON while it generates.
 - The official BRAIN — NEURON Chrome extension v1.2.0 is live in the [Chrome Web Store](https://chromewebstore.google.com/detail/brain-%E2%80%94-neuron/hgmjnpomhbagjfojoejdippeglhgelgh) with the mascot inside, for holders of at least 0.1% of $BRAIN supply.
 - The extension reads the page you are on only when both Current page and Agent tools are on.
+
+## 2026-12-16 — Mr. Tradey
+
+- Mr. Tradey is live in the dashboard for holders of at least 0.1% of $BRAIN supply: train a trading agent on real market history with the future hidden, then it keeps a paper book in ETH, BTC, and SOL on live market data. Paper only: no custody, no keys, and no real orders.
+- In the Chrome extension, the same agent answers in text with `/trade status`, `/trade train`, `/trade portfolio`, and `/trade why`, served from the server.
+- Added the Brainy dashboard image (`assets/brainy-dashboard.png`) and the Mr. Tradey image (`assets/mr-tradey.webp`) to the README.

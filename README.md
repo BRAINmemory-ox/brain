@@ -165,6 +165,14 @@ Tradey Arena is live at [brain.archi/memory/arena](https://brain.archi/memory/ar
 
 The same wallet, agent, and paper book work in the dashboard, in Tradey Arena, and in the Chrome extension.
 
+### NEURON GPU
+
+**NEURON GPU is live** — [brain.archi/memory/gpu](https://brain.archi/memory/gpu)
+
+Job 01, the Tradey Strategy Sweep, computes 16,384 complete strategy simulations over 1,000 real candles in parallel on the visitor's own GPU, in the browser. Every run names the GPU that computed it and re-checks the winning strategy on the CPU before showing a result. Paper research on a past window.
+
+The ETH 1-hour sweep is open to everyone. Every other market and interval (ETH / BTC / SOL × 1h / 4h / 1d) requires a signed session and a 0.1% BRAIN hold, enforced on the server.
+
 The trading fee is 0.10% per side, in paper only.
 
 Competitions are live in Tradey Arena, with a real paper ranking by wallet: paper PnL, closed trades, win rate, and XP. They use the same paper book. They are paper only: no real orders, no prizes.
@@ -200,7 +208,7 @@ Competitions are live in Tradey Arena, with a real paper ranking by wallet: pape
 
 ## 07. Development Status
 
-BRAIN is live. NEURON chat, development agents, Chrome extension, persistent memory, Video, Voice, Brainy, Mr. Tradey, and Tradey Arena are in production at [brain.archi](https://brain.archi/).
+BRAIN is live. NEURON chat, development agents, Chrome extension, persistent memory, Video, Voice, Brainy, Mr. Tradey, Tradey Arena, and NEURON GPU are in production at [brain.archi](https://brain.archi/).
 
 For the roadmap, see [ROADMAP.md](ROADMAP.md).
 

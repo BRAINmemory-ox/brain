@@ -117,7 +117,7 @@ curl -X POST https://brain.archi/api/v1/chat \
 | NEURON video | 0.01 $BRAIN per video |
 | NEURON voice | 0.005 $BRAIN per minute |
 
-The contract address is `0x666a8a9bE4dB7b7C3f5a1b2c3d4e5f6a7b8c9d0e1`.
+The contract address is `0x666a2ac81cd89e30a7dd980bc8f077c3f83ae6f6`.
 
 ## 02. Persistent Memory
 
@@ -147,7 +147,7 @@ $BRAIN is the BRAIN token. It is the only token that unlocks access.
 - Tokens are burned when NEURON tokens are spent.
 - Top-ups can be purchased with USDC.
 
-The contract address is `H1tq3iYpSgV7aCJKxYJzN9uFzC3T9uE9ePqN3XoT8R9a2`.
+The contract address is `0x666a2ac81cd89e30a7dd980bc8f077c3f83ae6f6` (Robinhood Chain, 4663).
 
 ## 04. Mr. Tradey
 

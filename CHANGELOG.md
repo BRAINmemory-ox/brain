@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18
+- NEURON GPU is live: browser-side verified compute at brain.archi/memory/gpu, with server-side CPU verification of every result.
+- Tradey Arena is live: paper-trading ranking by wallet at brain.archi/memory/arena.
+- Mr. Tradey is live in the dashboard.
+- Site footer now shows real visit counts (VISITS).
+
 ## 2026-12-14 — Launch
 
 - $BRAIN launched on Robinhood Chain (chain ID 4663). Official contract: `0x666a2ac81cd89e30a7dd980bc8f077c3f83ae6f6`.
